@@ -35,7 +35,9 @@ class OpenAICompatibleClient(BaseLLMClient):
         timeout: int = 60,
     ) -> None:
         self.api_key = api_key or os.getenv("ARCHON_API_KEY", "")
-        self.base_url = (base_url or os.getenv("ARCHON_API_BASE_URL", "https://api.openai.com/v1")).rstrip("/")
+        self.base_url = (
+            base_url or os.getenv("ARCHON_API_BASE_URL", "https://api.openai.com/v1")
+        ).rstrip("/")
         self.model = model or os.getenv("ARCHON_MODEL", "gpt-4o-mini")
         self.timeout = timeout
 
@@ -66,9 +68,13 @@ class OpenAICompatibleClient(BaseLLMClient):
         return data["choices"][0]["message"]["content"].strip()
 
 
-def build_llm_client() -> BaseLLMClient:
-    """Instancia o cliente LLM conforme variáveis de ambiente."""
-    provider = os.getenv("ARCHON_LLM_PROVIDER", "mock").lower()
-    if provider == "openai_compatible":
+def build_llm_client(provider: str | None = None) -> BaseLLMClient:
+    """Instancia o cliente LLM conforme o provedor informado ou o ambiente."""
+    resolved = (provider or os.getenv("ARCHON_LLM_PROVIDER", "mock")).lower()
+    if resolved == "openai_compatible":
         return OpenAICompatibleClient()
+    if resolved != "mock":
+        raise ValueError(
+            f"Provedor de LLM desconhecido: {resolved!r} (use 'mock' ou 'openai_compatible')."
+        )
     return MockLLMClient()

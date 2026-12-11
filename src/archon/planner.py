@@ -17,7 +17,9 @@ class Planner:
             SubTask(
                 id="T1",
                 title="Levantamento de Contexto e Requisitos",
-                description=f"Pesquisar contexto, restrições e referências essenciais para: {cleaned_goal}",
+                description=(
+                    f"Pesquisar contexto, restrições e referências essenciais para: {cleaned_goal}"
+                ),
                 required_capability="research",
                 dependencies=[],
                 acceptance_criteria=[
@@ -28,7 +30,9 @@ class Planner:
             SubTask(
                 id="T2",
                 title="Análise Estratégica e Mapeamento de Riscos",
-                description=f"Analisar alternativas, prioridades e riscos envolvidos em: {cleaned_goal}",
+                description=(
+                    f"Analisar alternativas, prioridades e riscos envolvidos em: {cleaned_goal}"
+                ),
                 required_capability="analysis",
                 dependencies=["T1"],
                 acceptance_criteria=[
@@ -39,7 +43,10 @@ class Planner:
             SubTask(
                 id="T3",
                 title="Estruturação do Plano de Ação",
-                description=f"Redigir entregável estruturado com ações, responsáveis e entregas para: {cleaned_goal}",
+                description=(
+                    f"Redigir entregável estruturado com ações, responsáveis "
+                    f"e entregas para: {cleaned_goal}"
+                ),
                 required_capability="writing",
                 dependencies=["T1", "T2"],
                 acceptance_criteria=[
@@ -50,7 +57,9 @@ class Planner:
             SubTask(
                 id="T4",
                 title="Revisão de Qualidade e Conformidade",
-                description=f"Revisar coerência, completude e aderência ao objetivo: {cleaned_goal}",
+                description=(
+                    f"Revisar coerência, completude e aderência ao objetivo: {cleaned_goal}"
+                ),
                 required_capability="review",
                 dependencies=["T3"],
                 acceptance_criteria=[

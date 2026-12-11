@@ -1,5 +1,7 @@
 """Archon: Agente de orquestração, delegação, planejamento e supervisão."""
 
+from .config import ArchonConfig, load_config
+from .llm import BaseLLMClient, MockLLMClient, OpenAICompatibleClient, build_llm_client
 from .models import (
     ExecutionPlan,
     FinalReport,
@@ -20,12 +22,18 @@ from .subagents import (
 
 __all__ = [
     "Archon",
+    "ArchonConfig",
+    "BaseLLMClient",
     "BaseSubAgent",
+    "MockLLMClient",
+    "OpenAICompatibleClient",
     "ResearchSubAgent",
     "AnalystSubAgent",
     "WriterSubAgent",
     "ReviewerSubAgent",
+    "build_llm_client",
     "create_default_subagents",
+    "load_config",
     "ExecutionPlan",
     "FinalReport",
     "SubAgentResult",
@@ -33,4 +41,4 @@ __all__ = [
     "SupervisionVerdict",
     "TaskStatus",
 ]
-__version__ = "0.1.0"
+__version__ = "0.2.0"

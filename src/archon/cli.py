@@ -21,13 +21,29 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument(
         "--max-retries",
         type=int,
-        default=2,
-        help="Número máximo de retentativas supervisionadas por subtarefa (padrão: 2).",
+        default=None,
+        help="Número máximo de retentativas supervisionadas por subtarefa "
+        "(padrão: o valor de config/archon.yaml ou ARCHON_MAX_RETRIES).",
+    )
+    parser.add_argument(
+        "--config",
+        type=str,
+        default=None,
+        help="Caminho de um arquivo YAML de configuração (padrão: config/archon.yaml, se existir).",
+    )
+    parser.add_argument(
+        "--version",
+        action="version",
+        version="archon-agent 0.2.0",
     )
     args = parser.parse_args(argv)
 
-    archon = Archon(max_retries=args.max_retries)
-    report = archon.run(args.goal)
+    try:
+        archon = Archon(max_retries=args.max_retries, config_path=args.config)
+        report = archon.run(args.goal)
+    except ValueError as exc:
+        print(f"archon: erro: {exc}", file=sys.stderr)
+        return 2
     print(report.to_markdown())
     return 0
 

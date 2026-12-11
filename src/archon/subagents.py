@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from abc import ABC, abstractmethod
+from typing import ClassVar
 
 from .models import SubAgentResult, SubTask
 
@@ -10,11 +11,13 @@ from .models import SubAgentResult, SubTask
 class BaseSubAgent(ABC):
     """Contrato base para qualquer agente especialista coordenado pelo Archon."""
 
-    name: str
-    capabilities: set[str]
+    name: ClassVar[str]
+    capabilities: ClassVar[set[str]]
 
     @abstractmethod
-    def execute(self, subtask: SubTask, context: dict[str, str], feedback: str | None = None) -> SubAgentResult:
+    def execute(
+        self, subtask: SubTask, context: dict[str, str], feedback: str | None = None
+    ) -> SubAgentResult:
         """Executa uma subtarefa atribuída pelo Archon."""
 
 
@@ -22,7 +25,9 @@ class ResearchSubAgent(BaseSubAgent):
     name = "ResearchAgent"
     capabilities = {"research", "discovery", "benchmarking"}
 
-    def execute(self, subtask: SubTask, context: dict[str, str], feedback: str | None = None) -> SubAgentResult:
+    def execute(
+        self, subtask: SubTask, context: dict[str, str], feedback: str | None = None
+    ) -> SubAgentResult:
         revision_note = f" (Revisão aplicada: {feedback})" if feedback else ""
         output = (
             f"Levantamento concluído para '{subtask.title}': identificados requisitos centrais, "
@@ -35,12 +40,15 @@ class AnalystSubAgent(BaseSubAgent):
     name = "AnalystAgent"
     capabilities = {"analysis", "strategy", "risk"}
 
-    def execute(self, subtask: SubTask, context: dict[str, str], feedback: str | None = None) -> SubAgentResult:
+    def execute(
+        self, subtask: SubTask, context: dict[str, str], feedback: str | None = None
+    ) -> SubAgentResult:
         deps = ", ".join(context.keys()) if context else "sem dependências prévias"
         revision_note = f" (Ajustado conforme supervisão: {feedback})" if feedback else ""
         output = (
             f"Análise estruturada de '{subtask.title}' considerando [{deps}]: "
-            f"prioridades definidas, riscos mapeados e plano de mitigação estabelecido.{revision_note}"
+            "prioridades definidas, riscos mapeados e plano de mitigação "
+            f"estabelecido.{revision_note}"
         )
         return SubAgentResult(subtask_id=subtask.id, agent_name=self.name, output=output)
 
@@ -49,7 +57,9 @@ class WriterSubAgent(BaseSubAgent):
     name = "WriterAgent"
     capabilities = {"writing", "documentation", "communication"}
 
-    def execute(self, subtask: SubTask, context: dict[str, str], feedback: str | None = None) -> SubAgentResult:
+    def execute(
+        self, subtask: SubTask, context: dict[str, str], feedback: str | None = None
+    ) -> SubAgentResult:
         revision_note = f" (Refinado após feedback: {feedback})" if feedback else ""
         output = (
             f"Documento executivo elaborado para '{subtask.title}' consolidando diretrizes, "
@@ -62,7 +72,9 @@ class ReviewerSubAgent(BaseSubAgent):
     name = "ReviewerAgent"
     capabilities = {"review", "qa", "compliance"}
 
-    def execute(self, subtask: SubTask, context: dict[str, str], feedback: str | None = None) -> SubAgentResult:
+    def execute(
+        self, subtask: SubTask, context: dict[str, str], feedback: str | None = None
+    ) -> SubAgentResult:
         output = (
             f"Revisão de qualidade concluída para '{subtask.title}': consistência verificada, "
             f"critérios de aceitação atendidos e entregáveis prontos para consolidação."

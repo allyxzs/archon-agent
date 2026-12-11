@@ -74,7 +74,11 @@ class FinalReport:
         ]
         for task in self.plan.subtasks:
             result = self.results.get(task.id)
-            status_icon = "✅" if task.status == TaskStatus.APPROVED else "⚠️"
+            status_icon = {
+                TaskStatus.APPROVED: "✅",
+                TaskStatus.FAILED: "❌",
+                TaskStatus.REVISION_REQUESTED: "⚠️",
+            }.get(task.status, "⏳")
             lines.append(
                 f"- {status_icon} **{task.id} — {task.title}** "
                 f"(Responsável: `{task.assigned_agent or 'N/A'}` | Tentativas: {task.attempts})"

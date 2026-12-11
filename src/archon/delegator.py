@@ -2,8 +2,12 @@
 
 from __future__ import annotations
 
+import logging
+
 from .models import SubAgentResult, SubTask
 from .subagents import BaseSubAgent
+
+logger = logging.getLogger("archon")
 
 
 class Delegator:
@@ -18,6 +22,13 @@ class Delegator:
         for agent in self.subagents:
             if subtask.required_capability in agent.capabilities:
                 return agent
+        logger.warning(
+            "Nenhum subagente com a capacidade %r para %s; "
+            "usando %s como fallback (pode entregar fora do escopo).",
+            subtask.required_capability,
+            subtask.id,
+            self.subagents[0].name,
+        )
         return self.subagents[0]
 
     def delegate(
